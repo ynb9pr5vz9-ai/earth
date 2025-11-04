@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>푸른숨재단 | BlueBreath Foundation</title>
+
+  <!-- 구글 폰트 (Noto Sans KR) 로드 -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* 기본 리셋 */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; }
+    body {
+      font-family: 'Noto Sans KR', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: #f6f9f7;
+      color: #222;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* 섹션 기본 레이아웃: 화면 가득 채움 */
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 100px 20px;
+      text-align: center;
+      transition: background 0.4s ease;
+      /* 네비게이션 고정시 링크 이동으로 타이틀 가리는 문제 방지 */
+      scroll-margin-top: 80px;
+    }
+
+    h1 { font-size: 2.2rem; color: #064f3b; margin-bottom: 10px; }
+    h2 { font-size: 1.6rem; color: #064f3b; margin-bottom: 14px; }
+    p { max-width: 760px; font-size: 1.05rem; color: #2b2b2b; }
+
+    /* 네비게이션(상단 고정) */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1200;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+    }
+    nav .nav-inner {
+      width: min(1100px, 95%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #064f3b;
+      font-weight: 700;
+    }
+    .brand img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+    nav a {
+      text-decoration: none;
+      color: #1f3b33;
+      font-weight: 600;
+      font-size: 0.98rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: color 0.18s, background 0.18s, transform 0.12s;
+    }
+    nav a:hover,
+    nav a:focus {
+      color: #00664f;
+      background: rgba(0,102,79,0.06);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    /* 섹션 배경톤 */
+    #intro { background: linear-gradient(180deg,#d8f3dc 0%, #f6f9f7 100%); }
+    #activity { background: #f6f9f7; }
+    #campaign { background: linear-gradient(180deg,#f6f9f7 0%, #e8fbff 100%); }
+    #news { background: #f6f9f7; }
+    #contact { background: linear-gradient(180deg,#e8fbff 0%, #cdeff0 100%); }
+
+    /* 버튼 스타일 */
+    .btn {
+      display: inline-block;
+      background: #007b5e;
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      margin-top: 18px;
+      transition: transform .14s ease, background .14s ease;
+    }
+    .btn:hover { transform: translateY(-3px); background: #005c46; }
+    .btn:active { transform: translateY(-1px) scale(.998); }
+
+    /* 뉴스 카드 */
+    .news-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 28px;
+    }
+    .news-card {
+      width: 300px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(8,20,10,0.06);
+      padding: 18px;
+      text-align: left;
+      transition: transform .28s ease, box-shadow .28s ease;
+    }
+    .news-card h3 { font-size: 1.05rem; margin-bottom: 8px; color: #043a2b; }
+    .news-card p { color: #444; font-size: 0.97rem; }
+
+    .news-card:hover { transform: translateY(-8px); box-shadow: 0 12px 30px rgba(6,20,20,0.08); }
+
+    /* 스크롤 애니메이션 (초기 상태) */
+    .fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.85s ease, transform 0.85s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* 반응형 */
+    @media (max-width: 820px) {
+      h1 { font-size: 1.6rem; }
+      .brand span { display:none; }
+      nav ul { gap: 12px; }
+      .news-card { width: 92%; }
+      section { padding: 86px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 상단 네비게이션 -->
+  <nav aria-label="주요 내비게이션">
+    <div class="nav-inner">
+      <a href="#intro" class="brand" aria-label="푸른숨재단 홈으로">
+        <!-- 로고 플레이스홀더: 나중에 실제 이미지로 교체 -->
+        <img src="data:image/svg+xml;utf8,\
+          <svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 24 24'>\
+          <rect rx='5' width='24' height='24' fill='%23007b5e'/>\
+          <path d='M6 14c2-3 6-6 12-3' stroke='white' stroke-width='1.2' fill='none'/>\
+          </svg>" alt="푸른숨재단 로고">
+        <span>푸른숨재단</span>
+      </a>
+
+      <ul role="list">
+        <li><a href="#intro">소개</a></li>
+        <li><a href="#activity">핵심 활동</a></li>
+        <li><a href="#campaign">캠페인 참여</a></li>
+        <li><a href="#news">뉴스 / 스토리</a></li>
+        <li><a href="#contact">후원 / 문의</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 소개 섹션 -->
+  <section id="intro" class="fade-in" aria-labelledby="intro-title">
+    <h1 id="intro-title">푸른숨재단
+      <div style="font-size:.98rem; font-weight:600; color:#005c46; margin-top:6px;">BlueBreath Foundation</div>
+    </h1>
+
+    <p>
+      “도시에 푸른 숨을 심다” — 푸른숨재단은 도시 내 미세먼지를 줄이고 학생과 시민이 함께하는 학교 숲 조성 프로젝트를 운영합니다.
+      학생 참여형 식재, 대기질 모니터링과 교육 프로그램으로 지역의 생태복원을 돕습니다.
+    </p>
+
+    <a class="btn" href="#activity" role="button" aria-label="핵심 활동으로 이동">자세히 보기 ↓</a>
+  </section>
+
+  <!-- 핵심 활동 -->
+  <section id="activity" class="fade-in" aria-labelledby="act-title">
+    <h2 id="act-title">🌳 핵심 활동</h2>
+    <p>
+      푸른숨재단은 '학교 숲 프로젝트'를 중심으로 활동합니다. 학생들이 직접 식물을 심고 관리하며 생태 감수성을 기르고,
+      대기질 센서와 연동한 스마트 모니터링으로 숲의 효과를 데이터로 기록합니다.
+    </p>
+  </section>
+
+  <!-- 캠페인 참여 -->
+  <section id="campaign" class="fade-in" aria-labelledby="camp-title">
+    <h2 id="camp-title">💚 캠페인 참여하기</h2>
+    <p>
+      '푸른숨 챌린지'에 참여해 나무 한 그루를 심거나, 학교 텃밭 가꾸기 프로그램에 지원하세요.
+      작은 실천이 큰 변화를 만듭니다.
+    </p>
+    <button class="btn" type="button" aria-pressed="false" onclick="onApply()">참여 신청</button>
+  </section>
+
+  <!-- 뉴스/스토리 -->
+  <section id="news" class="fade-in" aria-labelledby="news-title">
+    <h2 id="news-title">📰 뉴스 & 스토리</h2>
+
+    <div class="news-container" role="list">
+      <article class="news-card" role="listitem" aria-labelledby="n1">
+        <h3 id="n1">학교 숲 프로젝트, 전국 50개교 돌파</h3>
+        <p>올해 푸른숨재단이 지원한 학교 숲이 50개를 넘어섰습니다. 학생들의 참여로 만든 녹지공간이 확산되며 대기질 개선 효과도 확인되고 있습니다.</p>
+      </article>
+
+      <article class="news-card" role="listitem" aria-labelledby="n2">
+        <h3 id="n2">학생 자원봉사단 ‘푸른손’ 발족</h3>
+        <p>전국 고등학생들이 모인 자원봉사단이 정기적으로 숲 관리와 캠페인 활동을 진행합니다.</p>
+      </article>
+
+      <article class="news-card" role="listitem" aria-labelledby="n3">
+        <h3 id="n3">스마트 대기질 측정 프로젝트</h3>
+        <p>AI 기반 센서를 설치해 학교 주변 미세먼지 변화를 실시간으로 분석하고, 교육 자료로 활용합니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 후원/문의 -->
+  <section id="contact" class="fade-in" aria-labelledby="contact-title">
+    <h2 id="contact-title">🤝 후원 및 문의</h2>
+    <p>
+      푸른숨재단은 여러분의 관심과 후원으로 더 많은 학교에 숲을 조성합니다.<br />
+      정기 후원, 봉사나 협력 문의는 아래 이메일로 연락주세요.
+    </p>
+    <p style="margin-top:8px; font-weight:700;">📧 <a href="mailto:bluebreath@eco.org">bluebreath@eco.org</a></p>
+    <a class="btn" href="mailto:bluebreath@eco.org" role="button">이메일 보내기</a>
+  </section>
+
+  <script>
+    // 참여 신청 버튼 행동 (데모용)
+    function onApply() {
+      // 실제에서는 폼 제출이나 API 호출로 대체하세요.
+      alert('참여 신청이 접수되었습니다. 감사합니다!');
+    }
+
+    // IntersectionObserver로 섹션 페이드 인 애니메이션 적용
+    (function() {
+      const fadeEls = document.querySelectorAll('.fade-in');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.12 }); // 조금 보일 때부터 활성화
+
+      fadeEls.forEach(el => obs.observe(el));
+    })();
+
+    // 키보드 접근성을 위한 작은 개선: nav 링크 클릭시 focus 유지
+    document.querySelectorAll('nav a').forEach(a => {
+      a.addEventListener('click', () => a.blur());
+    });
+  </script>
+</body>
+</html>
